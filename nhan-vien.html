@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nhân viên - HR Mini</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/employees.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="employees">
+  <header class="topbar">
+    <a class="brand" href="index.html">HR Mini</a>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a href="index.html">Tổng quan</a>
+      <a href="nhan-vien.html" aria-current="page">Nhân viên</a>
+      <a href="them-nhan-vien.html">Thêm nhân viên</a>
+    </nav>
+    <div class="topbar-user" id="topbar-user">
+      <!-- Giao diện tĩnh của WD-101: Session 06 vẽ phần này bằng renderTopbarUser(). -->
+      <span class="avatar">TB</span>
+      <span class="user-name">Trần Thị Bình</span>
+      <a href="dang-nhap.html">Đăng xuất</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1>Nhân viên</h1>
+
+    <div class="load-box">
+      <p class="load-status" id="load-status" role="status" hidden></p>
+      <button type="button" id="reload-button" hidden>Tải lại</button>
+    </div>
+
+    <section class="panel" aria-label="Danh sách nhân viên">
+      <!-- Thanh lọc tĩnh của WD-101: ô tìm theo tên đã chạy (Session 04); 3 ô chọn chưa nối sự kiện. -->
+      <div class="filter-bar">
+        <div class="filter-field">
+          <label for="search-input">Tìm theo tên</label>
+          <input type="search" id="search-input" placeholder="Nhập họ tên">
+        </div>
+        <div class="filter-field">
+          <label for="department-filter">Phòng ban</label>
+          <select id="department-filter">
+            <option value="">Tất cả</option>
+            <option value="Kỹ thuật">Kỹ thuật</option>
+            <option value="Nhân sự">Nhân sự</option>
+            <option value="Kế toán">Kế toán</option>
+            <option value="Kinh doanh">Kinh doanh</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="status-filter">Trạng thái</label>
+          <select id="status-filter">
+            <option value="">Tất cả</option>
+            <option value="working">Đang làm</option>
+            <option value="probation">Thử việc</option>
+            <option value="on_leave">Nghỉ phép</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="sort-select">Sắp xếp</label>
+          <select id="sort-select">
+            <option value="default">Mặc định</option>
+            <option value="salary-desc">Lương giảm dần</option>
+            <option value="name-asc">Họ tên A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="employee-table">
+          <thead>
+            <tr>
+              <th scope="col">Mã NV</th>
+              <th scope="col">Họ tên</th>
+              <th scope="col">Email</th>
+              <th scope="col">Phòng ban</th>
+              <th scope="col">Ngày vào làm</th>
+              <th scope="col">Lương</th>
+              <th scope="col">Trạng thái</th>
+              <th scope="col">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <!-- Dòng đếm: Session 06 ghi bằng renderResultCount(). -->
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Thống kê theo phòng ban</h2>
+      <div class="table-wrap">
+        <!-- Bảng viết tay: Session 06 vẽ bằng renderDepartmentStats(). -->
+        <table id="department-stats">
+          <thead>
+            <tr>
+              <th scope="col">Phòng ban</th>
+              <th scope="col">Số nhân viên</th>
+              <th scope="col">Tổng lương</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Kỹ thuật</td>
+              <td>2</td>
+              <td>31.000.000 ₫</td>
+            </tr>
+            <tr>
+              <td>Nhân sự</td>
+              <td>1</td>
+              <td>14.000.000 ₫</td>
+            </tr>
+            <tr>
+              <td>Kế toán</td>
+              <td>1</td>
+              <td>15.500.000 ₫</td>
+            </tr>
+            <tr>
+              <td>Kinh doanh</td>
+              <td>1</td>
+              <td>22.000.000 ₫</td>
+            </tr>
+            <tr class="total-row">
+              <td>Tổng</td>
+              <td>5</td>
+              <td>82.500.000 ₫</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Thẻ nhân viên</h2>
+      <!-- Thẻ viết tay: Session 06 vẽ bằng renderEmployeeCards(). -->
+      <div class="card-grid" id="employee-cards">
+        <article class="employee-card">
+          <span class="avatar">N</span>
+          <h3>Nguyễn Văn An</h3>
+          <p>Lập trình viên · Kỹ thuật</p>
+          <p>Thâm niên 3 năm (Ổn định)</p>
+          <span class="badge badge-working">Đang làm</span>
+        </article>
+        <article class="employee-card">
+          <span class="avatar">T</span>
+          <h3>Trần Thị Bình</h3>
+          <p>Chuyên viên tuyển dụng · Nhân sự</p>
+          <p>Thâm niên 4 năm (Ổn định)</p>
+          <span class="badge badge-working">Đang làm</span>
+        </article>
+        <article class="employee-card">
+          <span class="avatar">L</span>
+          <h3>Lê Hoàng Cường</h3>
+          <p>Kế toán viên · Kế toán</p>
+          <p>Thâm niên 5 năm (Lâu năm)</p>
+          <span class="badge badge-working">Đang làm</span>
+        </article>
+        <article class="employee-card">
+          <span class="avatar">P</span>
+          <h3>Phạm Thu Dung</h3>
+          <p>Kiểm thử viên · Kỹ thuật</p>
+          <p>Thâm niên 0 năm (Mới)</p>
+          <span class="badge badge-probation">Thử việc</span>
+        </article>
+        <article class="employee-card">
+          <span class="avatar">H</span>
+          <h3>Hoàng Minh Đức</h3>
+          <p>Trưởng nhóm · Kinh doanh</p>
+          <p>Thâm niên 6 năm (Lâu năm)</p>
+          <span class="badge badge-on_leave">Nghỉ phép</span>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

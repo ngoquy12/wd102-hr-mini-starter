@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tổng quan - HR Mini</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Trang còn tĩnh (WD-101): chưa nạp js/employees.js và js/app.js. -->
+</head>
+<body data-page="dashboard">
+  <header class="topbar">
+    <a class="brand" href="index.html">HR Mini</a>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a href="index.html" aria-current="page">Tổng quan</a>
+      <a href="nhan-vien.html">Nhân viên</a>
+      <a href="them-nhan-vien.html">Thêm nhân viên</a>
+    </nav>
+    <div class="topbar-user" id="topbar-user">
+      <!-- Giao diện tĩnh của WD-101: Session 06 vẽ phần này bằng renderTopbarUser(). -->
+      <span class="avatar">TB</span>
+      <span class="user-name">Trần Thị Bình</span>
+      <a href="dang-nhap.html">Đăng xuất</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1>Tổng quan</h1>
+
+
+    <!-- Số liệu viết tay: Session 06 tính bằng renderStatCards(). -->
+    <section class="stat-grid" aria-label="Số liệu nhân sự">
+      <article class="stat-card">
+        <p class="stat-label">Tổng nhân viên</p>
+        <p class="stat-value" data-stat="total">5</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Đang làm</p>
+        <p class="stat-value" data-stat="working">3</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Thử việc</p>
+        <p class="stat-value" data-stat="probation">1</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Nghỉ phép</p>
+        <p class="stat-value" data-stat="on_leave">1</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Tổng quỹ lương</p>
+        <p class="stat-value" data-stat="salary">82.500.000 ₫</p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Danh sách nhân viên</h2>
+      <div class="table-wrap">
+        <!-- Bảng tĩnh: Session 06 vẽ lại bằng renderOverviewTable(). -->
+        <table id="overview-table">
+          <thead>
+            <tr>
+              <th scope="col">Mã NV</th>
+              <th scope="col">Họ tên</th>
+              <th scope="col">Phòng ban</th>
+              <th scope="col">Chức danh</th>
+              <th scope="col">Thâm niên</th>
+              <th scope="col">Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>NV001</td>
+              <td>Nguyễn Văn An</td>
+              <td>Kỹ thuật</td>
+              <td>Lập trình viên</td>
+              <td>3 năm (Ổn định)</td>
+              <td><span class="badge badge-working">Đang làm</span></td>
+            </tr>
+            <tr>
+              <td>NV002</td>
+              <td>Trần Thị Bình</td>
+              <td>Nhân sự</td>
+              <td>Chuyên viên tuyển dụng</td>
+              <td>4 năm (Ổn định)</td>
+              <td><span class="badge badge-working">Đang làm</span></td>
+            </tr>
+            <tr>
+              <td>NV003</td>
+              <td>Lê Hoàng Cường</td>
+              <td>Kế toán</td>
+              <td>Kế toán viên</td>
+              <td>5 năm (Lâu năm)</td>
+              <td><span class="badge badge-working">Đang làm</span></td>
+            </tr>
+            <tr>
+              <td>NV004</td>
+              <td>Phạm Thu Dung</td>
+              <td>Kỹ thuật</td>
+              <td>Kiểm thử viên</td>
+              <td>0 năm (Mới)</td>
+              <td><span class="badge badge-probation">Thử việc</span></td>
+            </tr>
+            <tr>
+              <td>NV005</td>
+              <td>Hoàng Minh Đức</td>
+              <td>Kinh doanh</td>
+              <td>Trưởng nhóm</td>
+              <td>6 năm (Lâu năm)</td>
+              <td><span class="badge badge-on_leave">Nghỉ phép</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

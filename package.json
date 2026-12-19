@@ -1,0 +1,15 @@
+{
+  "name": "hr-mini",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HR Mini - quản lý nhân viên, phần JavaScript của môn WD-102",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "globals": "^16.0.0"
+  }
+}

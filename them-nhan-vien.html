@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thêm nhân viên - HR Mini</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/employees.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="add-employee">
+  <header class="topbar">
+    <a class="brand" href="index.html">HR Mini</a>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a href="index.html">Tổng quan</a>
+      <a href="nhan-vien.html">Nhân viên</a>
+      <a href="them-nhan-vien.html" aria-current="page">Thêm nhân viên</a>
+    </nav>
+    <div class="topbar-user" id="topbar-user">
+      <!-- Giao diện tĩnh của WD-101: Session 06 vẽ phần này bằng renderTopbarUser(). -->
+      <span class="avatar">TB</span>
+      <span class="user-name">Trần Thị Bình</span>
+      <a href="dang-nhap.html">Đăng xuất</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1>Thêm nhân viên</h1>
+
+
+    <section class="panel">
+      <form id="employee-form" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="code">Mã nhân viên</label>
+            <input type="text" id="code" name="code" placeholder="NV006">
+            <p class="field-error" data-field="code" id="code-error"></p>
+          </div>
+          <div class="form-field">
+            <label for="name">Họ tên</label>
+            <input type="text" id="name" name="name">
+            <p class="field-error" data-field="name" id="name-error"></p>
+          </div>
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email">
+            <p class="field-error" data-field="email" id="email-error"></p>
+          </div>
+          <div class="form-field">
+            <label for="department">Phòng ban</label>
+            <select id="department" name="department">
+              <option value="Kỹ thuật">Kỹ thuật</option>
+              <option value="Nhân sự">Nhân sự</option>
+              <option value="Kế toán">Kế toán</option>
+              <option value="Kinh doanh">Kinh doanh</option>
+            </select>
+            <p class="field-error" data-field="department" id="department-error"></p>
+          </div>
+          <div class="form-field">
+            <label for="position">Chức danh</label>
+            <input type="text" id="position" name="position">
+            <p class="field-error" data-field="position" id="position-error"></p>
+          </div>
+          <div class="form-field">
+            <label for="hiredAt">Ngày vào làm</label>
+            <input type="date" id="hiredAt" name="hiredAt">
+            <p class="field-error" data-field="hiredAt" id="hiredAt-error"></p>
+          </div>
+          <div class="form-field">
+            <label for="salary">Lương (₫)</label>
+            <input type="number" id="salary" name="salary" min="0" step="1">
+            <p class="field-error" data-field="salary" id="salary-error"></p>
+          </div>
+          <div class="form-field">
+            <label for="status">Trạng thái</label>
+            <select id="status" name="status">
+              <option value="working">Đang làm</option>
+              <option value="probation">Thử việc</option>
+              <option value="on_leave">Nghỉ phép</option>
+            </select>
+            <p class="field-error" data-field="status" id="status-error"></p>
+          </div>
+        </div>
+        <button type="submit">Thêm nhân viên</button>
+        <p class="form-message" id="form-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

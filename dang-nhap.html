@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập - HR Mini</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Trang còn tĩnh (WD-101): chưa nạp js/employees.js và js/app.js. -->
+</head>
+<body data-page="login">
+  <main class="login-page">
+    <section class="login-card">
+      <h1>Đăng nhập HR Mini</h1>
+      <p class="hint">Tài khoản dùng thử do phòng Nhân sự cấp.</p>
+      <form id="login-form" novalidate>
+        <p class="login-error" id="login-error" role="alert" hidden></p>
+        <div class="form-field">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" name="email" autocomplete="username">
+        </div>
+        <div class="form-field">
+          <label for="login-password">Mật khẩu</label>
+          <input type="password" id="login-password" name="password" autocomplete="current-password">
+        </div>
+        <div class="remember-field">
+          <input type="checkbox" id="remember-me" name="rememberMe">
+          <label for="remember-me">Ghi nhớ đăng nhập</label>
+        </div>
+        <button type="submit">Đăng nhập</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
